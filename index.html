@@ -1,0 +1,123 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TrouveOutil</title><style>
+:root{--f:#eef2fb;--c:#fff;--t:#111a36;--m:#56607d;--b:#d5ddf0;--a:#2442d8;--y:#ffd44d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--f:#0d1222;--c:#171f38;--t:#eef1fb;--m:#aab3d0;--b:#2c375c;--a:#3d5cf0;color-scheme:dark}}
+:root[data-theme=dark]{--f:#0d1222;--c:#171f38;--t:#eef1fb;--m:#aab3d0;--b:#2c375c;--a:#3d5cf0;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#152a96;color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
+nav strong{font-size:1.5rem;font-weight:800;margin-right:auto}
+nav button{background:transparent;color:#fff;border-color:transparent}
+nav button[aria-pressed=true]{background:var(--y);color:#111a36}
+main{max-width:960px;margin:auto;padding:24px 16px 56px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;font-weight:800;margin:24px 0}h2{margin:0;font-size:1.3rem}
+button,input,select,article a{font:inherit;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--b);background:var(--c);color:var(--t)}
+button{cursor:pointer}button:hover{border-color:var(--a)}
+button.p,button[data-a=add],button[data-a=in],button[data-a=profil],main button[aria-pressed=true],article a{background:var(--a);border-color:var(--a);color:#fff}
+article a{display:inline-block;text-decoration:none;font-weight:600}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+label{display:grid;gap:4px;max-width:480px;margin:12px 0;font-weight:600}label input,label select{width:100%;border-radius:12px}
+#q{width:100%;font-size:1.25rem;padding:18px 26px;border:2px solid var(--a);margin-bottom:8px}
+.r{display:flex;flex-wrap:wrap;gap:8px}small{color:var(--m)}
+#res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+article{background:var(--c);border:1px solid var(--b);border-radius:20px;padding:22px;margin-bottom:14px;overflow-wrap:anywhere}
+#res article{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}#res article p:last-child{margin:auto 0 0}
+.tab{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;border-bottom:1px solid var(--b)}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}footer{text-align:center;padding:24px}footer a{color:inherit}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:28px 0;align-items:stretch}.offre{display:flex;flex-direction:column;position:relative;margin:0;box-shadow:0 10px 30px #1525600f}.offre.star{border:3px solid var(--a)}.badge{position:absolute;top:-14px;left:20px;background:#ffd44d;color:#111a36;border-radius:99px;padding:3px 12px;font-weight:600;font-size:.85rem}.prix{font-size:2.6rem;font-weight:800;margin:10px 0}.prix small{font-size:1rem}.prix s{font-size:1.5rem;color:var(--m)}.offre ul{list-style:none;padding:0;flex:1}.offre li{padding:7px 0;border-bottom:1px solid var(--b)}.offre li:before{content:"✓ ";color:#12924a;font-weight:800}.offre li.no{color:var(--m)}.offre li.no:before{content:"✗ ";color:#d0392b}.offre.star button{background:var(--a);color:#fff}
+.dash{background:var(--c);border:1px solid var(--b);border-radius:24px;padding:20px;margin:20px 0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.kpi,.bloc{background:var(--f);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}.kpi b{font-size:2rem;line-height:1.2;color:var(--a)}.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.bloc h3{margin:0 0 6px}.verrou{opacity:.6;border:1px dashed var(--m)}.ligne{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center}.ligne i{display:block;height:10px;border-radius:9px;background:var(--b)}.ligne i i{background:var(--a)}@media(prefers-color-scheme:dark){.kpi b{color:var(--t)}}
+.guide{background:var(--c);border:1px solid var(--b);border-radius:16px;margin:10px 0;padding:0 18px}.guide summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:24px}.guide img{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0 18px}
+</style></head><body>
+<nav id="nav"></nav><main id="m">Chargement…</main>
+<footer><a href="legal.html">Mentions légales, confidentialité, CGV et classement</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// À REMPLIR. Jamais de clé secrète ici.
+const URL_SB='https://bbyxikmxfprtryphuqsr.supabase.co', CLE='sb_publishable_WWP_1HnEdwu1D64bldrH_w_qqUajXxH';
+const sb=supabase.createClient(URL_SB,CLE);
+const CATS=['Artisans','Rendez-vous','Cours particuliers','Coach sportif','Trouver des clients'];
+const PLANS={ref:['Basique',19,5,3],premium:['Premium',49,2,5],ultra:['Ultra',99,0,10]};
+let recup=false,user=null,admin=false,compte={},profil={},outils=[],signales=[],ultra=[],suivis=[],tab='Chercher',q='',cat='Tout';const vus=new Set();
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const devant=o=>o.mis_en_avant||new Date(o.boost_jusqu)>new Date();
+const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+const B=(a,i,t)=>`<button data-a="${a}" data-i="${i}">${t}</button> `;
+const monPlan=()=>compte.vip?'ultra':compte.offre;
+function ok(r){if(r.error){alert('Erreur : '+r.error.message);throw r.error}return r.data}
+async function payer(body){const r=await sb.functions.invoke('paiement',{body});if(r.error){alert('Le paiement a échoué, réessayez.');throw r.error}if(r.data.url)location.href=r.data.url;return r.data}
+async function load(){
+ user=(await sb.auth.getSession()).data.session?.user||null;
+ outils=ok(await sb.from('outils').select('*'));
+ admin=false;compte={};profil={};suivis=[];ultra=ok(await sb.rpc('sites_suivables'));signales=[];
+ if(user){admin=ok(await sb.rpc('est_admin'));compte=ok(await sb.from('comptes').select('*').maybeSingle())||{};profil=ok(await sb.from('profils').select('*').maybeSingle())||{};suivis=ok(await sb.from('suivis').select('*'));if(admin)signales=ok(await sb.from('signalements').select('*'))}
+ draw()}
+function liste(){
+ const L=outils.filter(o=>o.valide&&o.paye&&(cat==='Tout'||o.categorie===cat)&&norm(o.nom+' '+o.description+' '+o.categorie).includes(norm(q.trim()))).sort((a,b)=>devant(b)-devant(a));
+ $('res').innerHTML=L.map(o=>`<article><h2>${esc(o.nom)}</h2><p>${esc(o.description)}</p><details><summary>En savoir plus ou signaler</summary><p style="white-space:pre-line">${esc(o.details||'')}</p><label>Signaler un problème<input id="r${o.id}" maxlength="500"></label><button data-a="signal" data-i="${o.id}">Envoyer le signalement</button></details>${ultra.includes(o.id)?`<details><summary>🔔 Me prévenir des nouveautés</summary><label class="chk"><input type="checkbox" id="k${o.id}"> J’accepte que mon adresse e-mail soit transmise à ${esc(o.nom)} pour m’envoyer ses nouveautés. Désabonnement possible à tout moment.</label><button data-a="suivre" data-i="${o.id}">Me prévenir</button></details>`:''}<small>${esc(o.categorie)}${o.mis_en_avant?', mis en avant par l’éditeur du site':devant(o)?', sponsorisé':''}</small><p><a href="${esc(o.url)}" target="_blank" rel="noopener" data-clic="${o.id}">Voir le site</a> ${user?B('signe',o.id,'J’ai souscrit à cet outil'):''}</p></article>`).join('')||'<p>Aucun outil trouvé.</p>';
+ L.forEach(o=>{if(!vus.has(o.id)){vus.add(o.id);sb.rpc('noter',{o:o.id,t:'vue'}).then()}})}
+function dash(nom,d,plan){
+const pro=plan==='premium'||plan==='ultra',ult=plan==='ultra';
+const kpi=(t,v,on,min)=>`<div class="kpi ${on?'':'verrou'}"><small>${t}</small><b>${on?v:'🔒'}</b><small>${on?'':'Avec '+min}</small></div>`;
+const barres=(t,o,on)=>{const e=Object.entries(o||{}).sort((a,b)=>b[1]-a[1]),max=e.length?e[0][1]:1;return `<div class="bloc ${on?'':'verrou'}"><h3>${t}</h3>${!on?'🔒 Avec Premium':e.map(([k,v])=>`<div class="ligne"><span>${esc(k)}</span><i><i style="width:${v/max*100}%"></i></i><b>${v}</b></div>`).join('')||'<small>Pas encore assez de données.</small>'}</div>`};
+return `<section class="dash"><h2>${esc(nom)}</h2><div class="kpis">${kpi('Affichages',d.vues??0,pro,'Premium')}${kpi('Clics',d.clics??0,pro,'Premium')}${kpi('Taux de clic',d.vues?Math.min(100,Math.round(d.clics/d.vues*100))+' %':'—',pro,'Premium')}${kpi('Clients identifiés',d.clients??'—',pro,'Premium')}</div><div class="deux">${barres('Professions',d.professions,pro)}${barres('Âges',d.ages,pro)}</div><h3>Concurrence (chiffres anonymes)</h3><div class="kpis">${kpi('Ont aussi consulté un concurrent',d.concurrents??'moins de 5',ult,'Ultra')}${kpi('Déclarent avoir souscrit ailleurs',d.signes??'moins de 5',ult,'Ultra')}</div><div class="bloc ${ult?'':'verrou'}"><h3>Contacts ayant donné leur accord</h3>${!ult?'🔒 Avec Ultra':d.contacts?.length?`<div class="tab"><table><tr><th>Nom</th><th>E-mail</th><th>Profession</th></tr>${d.contacts.map(c=>`<tr><td>${esc(c.nom)}</td><td>${esc(c.email||c.mail)}</td><td>${esc(c.profession||c.job)}</td></tr>`).join('')}</table></div>`:'<small>Aucun contact pour le moment.</small>'}</div><div class="bloc ${ult?'':'verrou'}"><h3>🔔 Abonnés aux nouveautés</h3>${!ult?'🔒 Avec Ultra':(d.suivis||[]).map(x=>`<div>${esc(x.email)} <small>depuis le ${esc(x.date)}</small></div>`).join('')||'<small>Aucun abonné pour le moment.</small>'}</div></section>`}
+const IMG={'ultra': 'stats-ultra.webp', 'premium': 'stats-premium.webp', 'ref': 'stats-ref.webp'};
+function guide(){const G=[['ref','Basique, 19 €/mois','Votre premier site est publié et trouvable par la recherche. Chaque site supplémentaire coûte 5 €, jusqu’à 3 publications par jour. Boost : 9 € par jour, ou 49 € la semaine. Les statistiques ne sont pas incluses : elles apparaissent verrouillées.'],
+['premium','Premium, 49 €/mois','Vous suivez les affichages, les clics, le taux de clic et le nombre de clients identifiés, avec leur répartition par profession et par âge (anonyme, groupes de moins de 5 masqués). Site supplémentaire : 2 €, jusqu’à 5 publications par jour.'],
+['ultra','Ultra, 99 €/mois','Tout le Premium, plus des chiffres anonymes sur la concurrence : visiteurs ayant aussi consulté un concurrent ou déclarant avoir souscrit ailleurs. Vous voyez aussi le nom, l’e-mail et la profession des seuls visiteurs ayant donné leur accord. Sites supplémentaires inclus, 10 par jour, boost à 5 € par jour.']];
+return '<h2>Découvrir chaque abonnement en détail</h2>'+G.map(([k,t,d])=>`<details class="guide"><summary>${t} : voir la description et l’aperçu</summary><p>${d}</p><img src="${IMG[k]}" alt="Aperçu des statistiques de l’offre ${t}" loading="lazy"><p><small>Exemple avec des données fictives.</small></p></details>`).join('')}
+function tarifs(actuel,act){
+const P=[['ref','Basique',19,'Pour vous lancer',['1er site publié inclus','Site supplémentaire : 5 €','Jusqu’à 3 publications par jour','Boost : 9 €/jour et par site'],['Statistiques']],
+['premium','Premium',49,'Pour comprendre vos clients',['Tout le Basique','Site supplémentaire : 2 €','Jusqu’à 5 publications par jour','Clics et nombre de clients','Professions et âges (anonymes)','Boost : 9 €/jour et par site'],['Contacts et concurrence']],
+['ultra','Ultra',99,'Pour prospecter',['Tout le Premium','Sites supplémentaires inclus','Jusqu’à 10 publications par jour','E-mail des visiteurs qui acceptent','Combien consultent aussi les concurrents','Combien déclarent avoir souscrit ailleurs','Boost : 5 €/jour et par site'],[]]];
+return `<h1>Des offres claires pour vous faire connaître</h1><p>Sans engagement, résiliable à tout moment.</p><div class="plans">${P.map(([k,n,px,sl,oui,non])=>`<article class="offre ${k==='premium'?'star':''}">${k==='premium'?'<span class="badge">Recommandé</span>':''}<h2>${n}</h2><small>${sl}</small><p class="prix">${px} €<small> /mois</small></p><ul>${oui.map(x=>`<li>${x}</li>`).join('')}${non.map(x=>`<li class="no">${x}</li>`).join('')}</ul><button data-a="${act}" data-i="${k}" data-v="${k}">${actuel===k?'Offre actuelle':'Choisir '+n}</button></article>`).join('')}</div>
+${guide()}
+<h2>Boostez un site en tête de liste</h2><div class="plans"><article class="offre"><h2>À la journée</h2><p class="prix">9 €<small> /jour</small></p><small>Basique et Premium. 5 € avec Ultra.</small></article><article class="offre star"><span class="badge">Économisez 14 €</span><h2>Une semaine</h2><p class="prix"><s>63 €</s> 49 €</p><small>Basique et Premium, au lieu de 7 jours à 9 €. Avec Ultra, 7 jours coûtent 35 €.</small></article></div>`}
+function offres(){return tarifs(monPlan(),'abo')+(compte.client_stripe?B('portail','','Gérer ou résilier mon abonnement'):'')+(admin&&!compte.vip?'<label>Code promo<input id="code" type="password"></label>'+B('code','','Valider le code'):compte.vip?'<p>Accès propriétaire à vie activé.</p>':'')}
+function mesSites(){return '<h1>Mes sites</h1>'+(outils.filter(o=>o.owner===user.id).map(o=>`<article><h2>${esc(o.nom)}</h2><p>${!o.paye?'Paiement attendu':o.valide?'En ligne':'En attente de validation'}</p>${!o.paye?B('payer',o.id,'Payer le référencement'):''}${o.valide&&o.paye&&!compte.vip?`<label>Jours de boost (1 à 30)<input id="j${o.id}" type="number" min="1" max="30" value="1"></label>${B('boost',o.id,'Booster à la journée ('+(monPlan()==='ultra'?5:9)+' €/jour)')+(monPlan()==='ultra'?'':B('semaine',o.id,'1 semaine : <s>63 €</s> 49 €'))}`:''}${B('stats',o.id,'Statistiques')}<details><summary>Modifier la description</summary><textarea id="t${o.id}" rows="5" maxlength="2000" style="width:100%">${esc(o.details)}</textarea><p>Le site sera revalidé avant de réapparaître.</p>${B('decrire',o.id,'Enregistrer')}</details><div id="s${o.id}"></div></article>`).join('')||'<p>Aucun site.</p>')}
+function draw(){
+ $('nav').innerHTML='<strong>TrouveOutil</strong>'+['Chercher','Abonnements','Ajouter mon site','Mes sites','Mon compte',...(admin?['Propriétaire']:[])].map(t=>`<button data-a="tab" data-i="${t}" aria-pressed="${t===tab}">${t==='Mon compte'&&!user?'Connexion':t}</button>`).join('');
+ let h='';
+ if(tab==='Chercher')h=`<h1>Quel problème voulez-vous régler ?</h1><input id="q" type="search" aria-label="Rechercher" value="${esc(q)}"> <select id="cat" aria-label="Catégorie">${opts(['Tout',...CATS],cat)}</select><div id="res"></div>`;
+ else if(tab==='Abonnements')h=offres();
+ else if(!user)h='<h1>Connexion ou inscription</h1><article style="max-width:480px"><label>E-mail<input id="mail" type="email" autocomplete="email"></label><label>Mot de passe (8 caractères minimum)<input id="mdp" type="password" autocomplete="current-password"></label><button data-a="in">Se connecter</button> <button data-a="oubli">Mot de passe oublié</button><h2>Pas encore de compte ?</h2><p><input type="checkbox" id="cgv"> J’accepte les <a href="legal.html" target="_blank">conditions</a> et j’ai lu la politique de confidentialité.</p><button data-a="signup">Créer mon compte</button><p id="msg" role="status"></p></article>';
+ else if(tab==='Ajouter mon site')h=monPlan()?`<h1>Ajouter mon site</h1><p>${compte.vip?'Gratuit et illimité.':'Premier site inclus. '+(PLANS[compte.offre][2]?'Site supplémentaire : '+PLANS[compte.offre][2]+' €.':'Sites supplémentaires inclus.')+' Maximum '+PLANS[compte.offre][3]+' par jour.'}</p><label>Nom<input id="n" maxlength="80"></label><label>Adresse https://<input id="u" type="url"></label><label>Problème réglé<input id="d" maxlength="300"></label><label>Description détaillée<textarea id="dl" rows="5" maxlength="2000" style="font:inherit;width:100%"></textarea></label><label>SIRET (14 chiffres)<input id="si" inputmode="numeric" maxlength="14"></label><label>Catégorie<select id="c">${opts(CATS)}</select></label><button data-a="add">Envoyer</button>`:'<h1>Abonnement requis</h1>'+B('tab','Abonnements','Voir les offres');
+ else if(tab==='Mes sites')h=mesSites();
+ else if(tab==='Mon compte')h=`<h1>Mon compte</h1><p>${esc(user.email)}</p><label>Nom<input id="pn" value="${esc(profil.nom)}"></label><label>Profession<input id="pj" value="${esc(profil.profession)}"></label><label>Âge<select id="pa">${opts(['','18-29','30-44','45-59','60 et plus'],profil.age)}</select></label><p><input type="checkbox" id="pc" ${profil.accord?'checked':''}> <label for="pc" style="display:inline;font-weight:400">J’accepte que mon nom, mon e-mail et ma profession soient transmis aux éditeurs abonnés Ultra des sites sur lesquels je clique. Facultatif, retirable à tout moment.</label></p><button data-a="profil">Enregistrer</button> <h3>Sites dont je suis les nouveautés</h3>${suivis.map(x=>`<p>${esc(outils.find(o=>o.id===x.outil_id)?.nom)} ${B('stop',x.outil_id,'Se désabonner')}</p>`).join('')||'<p>Aucun.</p>'} ${B('export','','Télécharger mes données')}${B('out','','Se déconnecter')}${B('suppr','','Supprimer mon compte')}`;
+ else if(admin)h='<h1>Propriétaire</h1>'+signales.map(x=>`<p>⚠ ${esc(outils.find(o=>o.id===x.outil_id)?.nom)} : ${esc(x.motif)}</p>`).join('')+outils.map(o=>`<article><h2>${esc(o.nom)}</h2><p>${esc(o.url)}<br>${esc(o.description)}<br>${esc(o.details)}<br>SIRET : ${esc(o.siret)} (<a href="https://annuaire-entreprises.data.gouv.fr/etablissement/${esc(o.siret)}" target="_blank" rel="noopener">vérifier</a>)</p><p>${o.valide?'Validé':'À valider'}${o.paye?'':', non payé'}</p>${o.valide?B('cacher',o.id,'Masquer'):B('valider',o.id,'Valider')}${B('del',o.id,'Supprimer')}</article>`).join('');
+ if(recup)h='<h1>Nouveau mot de passe</h1><label>Mot de passe (8 caractères minimum)<input id="mdp" type="password" autocomplete="new-password"></label><button data-a="nouveau">Enregistrer</button>';
+ $('m').innerHTML=h;if(tab==='Chercher')liste()}
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;liste()}if(e.target.id==='cat'){cat=e.target.value;liste()}});
+document.addEventListener('click',async e=>{
+ const c=e.target.closest('[data-clic]');if(c){sb.rpc('noter',{o:+c.dataset.clic,t:'clic'}).then();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i,T=sb.from('outils');
+ if(a==='tab'){tab=i;return draw()}
+ if(a==='in'||a==='signup'||a==='oubli'){
+  const email=$('mail').value.trim(),password=$('mdp').value,dire=t=>$('msg').textContent=t,retour=location.origin+location.pathname;
+  if(!email.includes('@'))return dire('Saisissez votre e-mail.');
+  if(a==='oubli'){const r=await sb.auth.resetPasswordForEmail(email,{redirectTo:retour});return dire(r.error?'Envoi impossible, réessayez plus tard.':'Si un compte existe, un e-mail vient de partir.')}
+  if(password.length<8)return dire('Le mot de passe doit faire 8 caractères minimum.');
+  if(a==='signup'){if(!$('cgv').checked)return dire('Cochez la case des conditions.');const r=await sb.auth.signUp({email,password,options:{emailRedirectTo:retour}});if(r.error)return dire('Inscription impossible : '+r.error.message);if(!r.data.session)return dire('Ouvrez l’e-mail de confirmation pour activer votre compte.')}
+  else{const r=await sb.auth.signInWithPassword({email,password});if(r.error)return dire('Connexion refusée : vérifiez e-mail, mot de passe et confirmation de l’adresse.')}
+  return load()}
+ if(a==='nouveau'){const password=$('mdp').value;if(password.length<8)return alert('8 caractères minimum.');ok(await sb.auth.updateUser({password}));alert('Mot de passe modifié.');recup=false;return load()}
+ if((a==='abo'||a==='portail')&&!user){tab='Mon compte';return draw()}
+ if(a==='abo'){if(compte.vip)return alert('Vous avez déjà accès à tout.');return payer({action:'abonnement',offre:i})}
+ if(a==='portail')return payer({action:'portail'});
+ if(a==='payer')return payer({action:'ajout',outil:+i});
+ if(a==='boost')return payer({action:'boost',outil:+i,jours:Number($('j'+i).value)});
+ if(a==='semaine')return payer({action:'boost',outil:+i,jours:7});
+ if(a==='signe'){ok(await sb.rpc('noter',{o:+i,t:'signe'}));b.textContent='Merci !';return}
+ if(a==='suivre'){if(!$('k'+i).checked)return;if(!user){tab='Mon compte';return draw()}ok(await sb.from('suivis').upsert({outil_id:+i,user_id:user.id},{ignoreDuplicates:true}));suivis=ok(await sb.from('suivis').select('*'));b.textContent='C’est noté';return}
+ if(a==='stop')ok(await sb.from('suivis').delete().eq('outil_id',i).eq('user_id',user.id));
+ if(a==='signal'){const t=$('r'+i).value.trim();if(t){ok(await sb.from('signalements').insert({outil_id:+i,motif:t}));b.textContent='Merci, signalement envoyé'}return}
+ if(a==='decrire'){ok(await sb.rpc('decrire',{o:+i,texte:$('t'+i).value.trim()}));alert('Envoyé pour validation.')}
+ if(a==='code'){if(!ok(await sb.rpc('activer_code',{code:$('code').value})))return alert('Code refusé.')}
+ if(a==='add'){const n=ok(await T.insert({nom:$('n').value.trim(),url:$('u').value.trim(),description:$('d').value.trim(),details:$('dl').value.trim(),siret:$('si').value.trim(),categorie:$('c').value}).select().single());if(!n.paye)return payer({action:'ajout',outil:n.id});alert('Envoyé pour validation.');tab='Mes sites'}
+ if(a==='stats'){const s=ok(await sb.rpc('stats',{o:+i}));$('s'+i).innerHTML=dash(outils.find(o=>o.id==i).nom,s||{},admin&&!compte.offre?'ultra':monPlan()||'ref');return}
+ if(a==='profil'){ok(await sb.from('profils').upsert({user_id:user.id,nom:$('pn').value.trim(),profession:$('pj').value.trim(),age:$('pa').value,accord:$('pc').checked}));alert('Enregistré.')}
+ if(a==='export'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({email:user.email,compte,profil,suivis,sites:outils.filter(o=>o.owner===user.id)},null,2)]));l.download='mes-donnees.json';l.click();return}
+ if(a==='out'){await sb.auth.signOut();tab='Chercher'}
+ if(a==='suppr'){if(b.textContent!=='Confirmer la suppression'){b.textContent='Confirmer la suppression';return}await payer({action:'supprimer'});await sb.auth.signOut();tab='Chercher'}
+ if(a==='valider'||a==='cacher')ok(await T.update({valide:a==='valider'}).eq('id',i));
+ if(a==='del'){if(b.textContent!=='Confirmer'){b.textContent='Confirmer';return}ok(await T.delete().eq('id',i))}
+ load()});
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recup=true;setTimeout(load)}else if(ev==='SIGNED_IN')setTimeout(load)});
+load().catch(()=>$('m').textContent='Connexion impossible : vérifiez l’adresse et la clé Supabase.');
+</script></body></html>
